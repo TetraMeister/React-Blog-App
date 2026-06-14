@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import { Navigate } from 'react-router-dom';
+
 import useFilters from '../hooks/useFilters';
 
 import { StyledPaginatedArticleList } from '../components/ArticleList/PaginatedArticleList.styled';
@@ -7,6 +9,7 @@ import { StyledPaginatedArticleList } from '../components/ArticleList/PaginatedA
 const withPagination =
   (WrappedComponent) =>
   ({ data, ...props }) => {
+    console.log('data w hoc: ', data);
     const { pagination } = useFilters();
     const [currPage, setCurrPage] = useState(1);
 
@@ -16,7 +19,7 @@ const withPagination =
       currPage * pagination
     );
 
-    return (
+    return data ? (
       <StyledPaginatedArticleList>
         <WrappedComponent data={paginatedData} {...props} />
         <div>
@@ -37,6 +40,8 @@ const withPagination =
           </button>
         </div>
       </StyledPaginatedArticleList>
+    ) : (
+      <Navigate to={'/error'} />
     );
   };
 

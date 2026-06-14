@@ -17,9 +17,11 @@ const App = () => {
       <Router>
         <Header />
         <Routes>
-          <Route path={'/articles/:uid'} element={<Article />} />
-          <Route path={'/'} element={<Home />} />
+          <Route path="/articles/:year/:month/:uid" element={<Article />} />
+          <Route path="/articles/:year/:month" element={<Articles />} />
+          <Route path="/articles/:year" element={<Articles />} />
           <Route path={'/articles'} element={<Articles />} />
+          <Route path={'/'} element={<Home />} />
           <Route path={'*'} element={<Error />} />
         </Routes>
         <Footer />
