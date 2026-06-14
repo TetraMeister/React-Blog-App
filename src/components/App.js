@@ -2,17 +2,29 @@ import React from 'react';
 
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 
-import Article from './Article';
-import Home from '../views/Home';
+import Header from './Header';
+import Footer from './Footer';
+
+import { Articles, Home, Article, Error } from '../views';
+
+import { Provider } from 'react-redux';
+
+import store from '../store';
 
 const App = () => {
   return (
-    <Router>
-      <Routes>
-        <Route exact path={'/:uid'} element={<Article />} />
-        <Route exact path={'/'} element={<Home />} />
-      </Routes>
-    </Router>
+    <Provider store={store}>
+      <Router>
+        <Header />
+        <Routes>
+          <Route path={'/articles/:uid'} element={<Article />} />
+          <Route path={'/'} element={<Home />} />
+          <Route path={'/articles'} element={<Articles />} />
+          <Route path={'*'} element={<Error />} />
+        </Routes>
+        <Footer />
+      </Router>
+    </Provider>
   );
 };
 export default App;

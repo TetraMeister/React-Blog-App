@@ -1,22 +1,27 @@
 import React from 'react';
 
-import usePages from '../../hooks/usePages';
+import ArticleCard from '../ArticleCard';
+import Loading from '../Loading';
 
-import ArticleCard from './ArticleCard';
+import { Error } from '../../views';
+
+import useFilters from '../../hooks/useFilters';
+
 import { StyledArticleList } from './ArticleList.styled';
 
-const ArticleList = () => {
-  const { loading, error, data } = usePages();
-
+const ArticleList = ({ loading, error, data }) => {
+  const { sortData, sorting, filterData } = useFilters();
   return loading ? (
-    <div>Loading...</div>
+    <Loading />
   ) : error ? (
-    <span>{error.message}</span>
+    <Error error={error} />
   ) : (
     <StyledArticleList>
-      {data?.map((article) => (
-        <ArticleCard key={article.uid} article={article} />
-      ))}
+      {data
+        ? filterData(sortData(data, sorting)).map((article) => (
+            <ArticleCard key={article.uid} article={article} />
+          ))
+        : null}
     </StyledArticleList>
   );
 };

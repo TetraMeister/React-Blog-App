@@ -1,6 +1,10 @@
 import React from 'react';
 
-import { useParams } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
+
+import Loading from '../../components/Loading';
+
+import Error from '../Error';
 
 import { StyledArticle } from './Article.styled';
 
@@ -22,16 +26,18 @@ const Article = () => {
   };
 
   return loading ? (
-    <div>Loading...</div>
+    <Loading />
   ) : error ? (
-    <span>{error.message}</span>
-  ) : (
+    <Error error={error} />
+  ) : post ? (
     <StyledArticle className="article">
       <PrismicImage className="article__image" field={post?.data.image} />
       <PrismicRichText components={options} field={post?.data.title} />
       <PrismicRichText components={options} field={post?.data.intro} />
       <PrismicRichText components={options} field={post?.data.content} />
     </StyledArticle>
+  ) : (
+    <Navigate to="/error" replace />
   );
 };
 

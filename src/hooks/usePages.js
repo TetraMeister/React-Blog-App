@@ -1,33 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
-import client from '../prismic';
+import { useSelector, useDispatch } from 'react-redux';
 
-const cache = {};
-const CACHE_TTL = 1000 * 60 * 60;
+import { fetchPages } from '../store';
 
 const usePages = () => {
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+
+  const loading = useSelector((state) => state.data.loading);
+  const data = useSelector((state) => state.data.data);
+  const error = useSelector((state) => state.data.error);
 
   useEffect(() => {
-    const cacheKey = 'all-posts';
-    if (cache[cacheKey] && Date.now() - cache[cacheKey].timeStamp < CACHE_TTL) {
-      setData(cache[cacheKey].data);
-      return;
-    }
-    setLoading(true);
-    client
-      .getAllByType('post', {
-        fetchLinks: ['category.name'],
-      })
-      .then((data) => {
-        setData(data);
-        cache[cacheKey] = { data: data, timeStamp: Date.now() };
-      })
-      .catch(setError)
-      .finally(() => setLoading(false));
-  }, []);
+    dispatch(fetchPages());
+  }, [dispatch]);
 
   return { loading, data, error };
 };
