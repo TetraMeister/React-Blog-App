@@ -9,7 +9,6 @@ import { StyledPaginatedArticleList } from '../components/ArticleList/PaginatedA
 const withPagination =
   (WrappedComponent) =>
   ({ data, ...props }) => {
-    console.log('data w hoc: ', data);
     const { pagination } = useFilters();
     const [currPage, setCurrPage] = useState(1);
 
