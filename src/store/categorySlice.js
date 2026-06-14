@@ -6,7 +6,7 @@ import client from '../prismic';
 const categorySlice = createSlice({
   name: 'category',
   initialState: {
-    loading: false,
+    loading: true,
     error: null,
     data: null,
   },
@@ -33,7 +33,6 @@ const {
 export const fetchCategories = () => (dispatch, getState) => {
   if (getState().data.data) return;
 
-  dispatch(setCategoryLoadingAction(true));
   client
     .getAllByType('category')
     .then((data) => dispatch(setCategoryDataAction(data)))

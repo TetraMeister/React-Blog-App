@@ -1,10 +1,10 @@
 import { createGlobalStyle } from 'styled-components';
 
-import LatoLight from '../assets/fonts/Lato-Light.ttf';
-import LatoRegular from '../assets/fonts/Lato-Regular.ttf';
-import LatoItalic from '../assets/fonts/Lato-Italic.ttf';
-import LatoBold from '../assets/fonts/Lato-Bold.ttf';
-import LatoBlack from '../assets/fonts/Lato-Black.ttf';
+import LatoLight from './assets/fonts/Lato-Light.ttf';
+import LatoRegular from './assets/fonts/Lato-Regular.ttf';
+import LatoItalic from './assets/fonts/Lato-Italic.ttf';
+import LatoBold from './assets/fonts/Lato-Bold.ttf';
+import LatoBlack from './assets/fonts/Lato-Black.ttf';
 
 const FONT_FAMILY = 'Lato';
 

@@ -15,11 +15,13 @@ const Filters = () => {
 
   return (
     <StyledFilters className="filters">
+      <label htmlFor="sort">Sort</label>
       <select
         className={'filters__select'}
         onChange={(ev) => {
           setSorting(ev.target.value);
         }}
+        id="sort"
       >
         <option className={'filters__option'} value="date-desc">
           Latest
@@ -31,11 +33,13 @@ const Filters = () => {
           Title A-Z
         </option>
       </select>
+      <label htmlFor="pagination">Pagination</label>
       <select
         className={'filters__select'}
         onChange={(ev) => {
           setPagination(ev.target.value);
         }}
+        id="pagination"
       >
         <option className={'filters__option'} value="3">
           3
@@ -55,25 +59,27 @@ const Filters = () => {
       ) : error ? (
         <Error error={error} />
       ) : (
-        data?.map((el) => {
-          return (
-            <label key={el.data.name} className="filters__label">
-              <input
-                type="checkbox"
-                className="filters__checkbox"
-                checked={tags.includes(el.data.name)}
-                onChange={() => {
-                  if (tags.includes(el.data.name)) {
-                    setTags(tags.filter((t) => t !== el.data.name));
-                  } else {
-                    setTags([...tags, el.data.name]);
-                  }
-                }}
-              />
-              {el.data.name}
-            </label>
-          );
-        })
+        <div className="filters__inputs-container">
+          {data?.map((el) => {
+            return (
+              <label key={el.data.name} className="filters__label">
+                <input
+                  type="checkbox"
+                  className="filters__checkbox"
+                  checked={tags.includes(el.data.name)}
+                  onChange={() => {
+                    if (tags.includes(el.data.name)) {
+                      setTags(tags.filter((t) => t !== el.data.name));
+                    } else {
+                      setTags([...tags, el.data.name]);
+                    }
+                  }}
+                />
+                {el.data.name}
+              </label>
+            );
+          })}
+        </div>
       )}
     </StyledFilters>
   );

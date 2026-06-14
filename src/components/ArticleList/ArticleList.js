@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { Navigate } from 'react-router-dom';
+
 import ArticleCard from '../ArticleCard';
 import Loading from '../Loading';
 
@@ -14,11 +16,13 @@ const ArticleList = ({ loading, error, data }) => {
     <Error error={error} />
   ) : (
     <StyledArticleList>
-      {data
-        ? data.map((article) => (
-            <ArticleCard key={article.uid} article={article} />
-          ))
-        : null}
+      {data.length > 0 ? (
+        data.map((article) => (
+          <ArticleCard key={article.uid} article={article} />
+        ))
+      ) : (
+        <Navigate to={'/error'} />
+      )}
     </StyledArticleList>
   );
 };

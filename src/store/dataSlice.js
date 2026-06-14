@@ -6,7 +6,7 @@ import client from '../prismic';
 const dataSlice = createSlice({
   name: 'data',
   initialState: {
-    loading: false,
+    loading: true,
     error: null,
     data: null,
   },
@@ -29,7 +29,6 @@ const { setDataAction, setErrorAction, setLoadingAction } = dataSlice.actions;
 export const fetchPages = () => (dispatch, getState) => {
   if (getState().data.data) return;
 
-  dispatch(setLoadingAction(true));
   client
     .getAllByType('post', {
       fetchLinks: ['category.name'],
