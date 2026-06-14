@@ -7,15 +7,13 @@ import { StyledError } from './Error.styled';
 const Error = ({ error }) => {
   return (
     <StyledError>
-      <h1>Error {error?.status || 500}</h1>
+      <h1>Error {error?.status || 404}</h1>
       <h2>Something went wrong.</h2>
-      <p>
-        {error?.message ||
-          "We couldn't load the content. Please try again later."}
-      </p>
+      <p>{error?.message || 'Content not found. Please try again.'}</p>
       <Link to={'/'}>Go Home</Link>
     </StyledError>
   );
 };
 
 export default Error;
+
