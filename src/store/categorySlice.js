@@ -31,7 +31,7 @@ const {
 
 // Thunk
 export const fetchCategories = () => (dispatch, getState) => {
-  if (getState().data.data) return;
+  if (getState().category.data) return;
 
   client
     .getAllByType('category')
@@ -47,3 +47,4 @@ export {
   setCategoryErrorAction,
   setCategoryLoadingAction,
 };
+

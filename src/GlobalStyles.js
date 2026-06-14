@@ -87,7 +87,7 @@ const GlobalStyle = createGlobalStyle`
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
-    --radius-full: 100%;
+    --radius-full: 9999px;
 
     --border: 1px solid var(--c-border);
     --border-strong: 1px solid var(--c-border-strong);
@@ -173,3 +173,4 @@ const GlobalStyle = createGlobalStyle`
 `;
 
 export default GlobalStyle;
+
