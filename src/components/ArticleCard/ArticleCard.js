@@ -18,7 +18,12 @@ const ArticleCard = ({ article }) => {
 
   return (
     <StyledArticleCard className="card">
-      <PrismicRichText field={article?.data.title} components={options} />
+      <Link
+        to={`/articles/${year}/${month}/${article?.uid}`}
+        className="card__link--title"
+      >
+        <PrismicRichText field={article?.data.title} components={options} />
+      </Link>
       <PrismicRichText field={article?.data.intro} components={options} />
       <Link
         className="card__link"
@@ -27,9 +32,15 @@ const ArticleCard = ({ article }) => {
         Link
       </Link>
       <p className="card__timestamp">{date.toLocaleDateString('pl-PL')}</p>
-      <PrismicImage field={article?.data.image} className="card__image" />
+      <Link
+        className="card__link--image"
+        to={`/articles/${year}/${month}/${article?.uid}`}
+      >
+        <PrismicImage field={article?.data.image} className="card__image" />
+      </Link>
     </StyledArticleCard>
   );
 };
 
 export default ArticleCard;
+

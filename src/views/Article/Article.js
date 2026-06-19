@@ -3,6 +3,7 @@ import React from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 
 import Loading from '../../components/Loading';
+import Breadcrumb from '../../components/Breadcrumbs';
 
 import Error from '../Error';
 
@@ -31,6 +32,7 @@ const Article = () => {
     <Error error={error} />
   ) : post ? (
     <StyledArticle className="article">
+      <Breadcrumb />
       <PrismicImage className="article__image" field={post?.data.image} />
       <PrismicRichText components={options} field={post?.data.title} />
       <PrismicRichText components={options} field={post?.data.intro} />
@@ -42,3 +44,4 @@ const Article = () => {
 };
 
 export default Article;
+

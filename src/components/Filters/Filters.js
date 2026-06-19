@@ -9,9 +9,25 @@ import { Error } from '../../views';
 
 import { StyledFilters } from './Filters.styled';
 
-const Filters = () => {
+const Filters = ({ filters }) => {
   const { setSorting, setPagination, setTags, tags } = useFilters();
   const { loading, error, data } = useCategories();
+
+  const generateOptionList = (type) => {
+    return filters
+      ?.filter((el) => el.type === type)
+      .map((e) => {
+        return (
+          <option
+            key={e.value + e.text}
+            className={'filters__option'}
+            value={e.value}
+          >
+            {e.text}
+          </option>
+        );
+      });
+  };
 
   return (
     <StyledFilters className="filters">
@@ -23,15 +39,7 @@ const Filters = () => {
         }}
         id="sort"
       >
-        <option className={'filters__option'} value="date-desc">
-          Latest
-        </option>
-        <option className={'filters__option'} value="date-asc">
-          Oldest
-        </option>
-        <option className={'filters__option'} value="title-asc">
-          Title A-Z
-        </option>
+        {generateOptionList('sorting')}
       </select>
       <label htmlFor="pagination">Pagination</label>
       <select
@@ -41,18 +49,7 @@ const Filters = () => {
         }}
         id="pagination"
       >
-        <option className={'filters__option'} value="3">
-          3
-        </option>
-        <option className={'filters__option'} value="15">
-          15
-        </option>
-        <option className={'filters__option'} value="25">
-          25
-        </option>
-        <option className={'filters__option'} value="50">
-          50
-        </option>
+        {generateOptionList('pagination')}
       </select>
       {loading ? (
         <Loading />
@@ -86,3 +83,4 @@ const Filters = () => {
 };
 
 export default Filters;
+
