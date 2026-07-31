@@ -1,4 +1,4 @@
-![Headless CMS Blog – desktop view](./docs/screenWide.png)
+![Headless CMS Blog – mockup](./docs/mockup.svg)
 
 # Headless CMS Blog
 
@@ -15,10 +15,6 @@ A React single-page application that pulls **all of its content from [Prismic](h
 - Reusable client-side pagination delivered as a Higher-Order Component
 - Redux Toolkit store with thunks and request caching
 - Fully responsive, dark-themed UI built with styled-components + CSS custom properties
-
-<p align="center">
-  <img src="./docs/screenNarrow.png" alt="Headless CMS Blog – mobile view" width="320" />
-</p>
 
 &nbsp;
 
